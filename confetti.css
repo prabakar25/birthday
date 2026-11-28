@@ -1,0 +1,106 @@
+.confetti-layer {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.balloon-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.balloon-layer-back { z-index: 1; }
+.balloon-layer-front { z-index: 3; }
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  display: block;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall linear infinite;
+  will-change: transform, opacity;
+}
+
+.balloon {
+  position: absolute;
+  bottom: calc(-100px - var(--rise-offset, 0px));
+  display: block;
+  border: 1px solid rgba(255, 255, 255, .76);
+  border-radius: 50% 50% 47% 47% / 43% 43% 57% 57%;
+  box-shadow:
+    inset 7px 6px 13px rgba(255, 255, 255, .55),
+    inset -9px -10px 15px rgba(92, 63, 74, .18),
+    0 5px 15px rgba(89, 67, 68, .14);
+  opacity: 0;
+  animation: balloon-rise linear infinite;
+  will-change: transform, opacity;
+}
+
+.balloon::before {
+  content: "";
+  position: absolute;
+  top: 17%;
+  left: 21%;
+  width: 21%;
+  height: 34%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .62);
+  filter: blur(.5px);
+  transform: rotate(20deg);
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.balloon-string {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(rgba(97, 72, 70, .62), rgba(97, 72, 70, .18));
+  transform: translateX(-50%);
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0);
+    opacity: 0;
+  }
+  10% { opacity: .7; }
+  88% { opacity: .65; }
+  100% {
+    transform: translate3d(var(--sway), 110vh, 0) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes balloon-rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0);
+    opacity: 0;
+  }
+  8% { opacity: .74; }
+  88% { opacity: .68; }
+  100% {
+    transform: translate3d(var(--drift), -120vh, 0) rotate(var(--tilt));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-layer { display: none; }
+}

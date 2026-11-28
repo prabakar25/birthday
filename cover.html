@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6ede7">
+  <title>Happy Birthday, My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="confetti.css">
+</head>
+<body>
+  <main class="cover" aria-label="Birthday cover">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <section class="cover-card">
+      <div class="photo-panel" aria-label="A favorite photograph">
+        <div class="photo-frame">
+          <img src="images/background.jpg" alt="A cherished memory" fetchpriority="high">
+        </div>
+        <span class="pressed-flower flower-one" aria-hidden="true"></span>
+        <span class="pressed-flower flower-two" aria-hidden="true"></span>
+      </div>
+
+      <div class="letter-panel">
+        <div class="date-mark" aria-label="November 29">
+          <span>NOV</span>
+          <strong>29</strong>
+        </div>
+
+        <h1>Happy Birthday,<br><em>My Love</em></h1>
+        <div class="heart-divider" aria-hidden="true">
+          <span></span><b>♡</b><span></span>
+        </div>
+        <p class="love-note">Today is for all the smiles you give me,<br>all the dreams we share, and every beautiful moment yet to come.</p>
+        <p class="music-prompt" id="musicPrompt" aria-live="polite" hidden>If music doesn't start automatically, tap anywhere to start it.</p>
+
+        <a class="memory-button" href="memories.html" aria-label="Continue to our memories">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="butterfly butterfly-one" aria-hidden="true">🦋</div>
+    <div class="butterfly butterfly-two" aria-hidden="true">🦋</div>
+  </main>
+  <script src="confetti.js"></script>
+  <script src="birthday-music.js"></script>
+  <script src="cover.js"></script>
+</body>
+</html>

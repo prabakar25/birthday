@@ -1,0 +1,258 @@
+:root {
+  --ink: #493a3a;
+  --rose: #9c6268;
+  --rose-dark: #75504f;
+  --paper: #fffaf4;
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  background: #cbb8a8;
+}
+
+.memory-room {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(246, 239, 230, .84), rgba(229, 216, 203, .88)),
+    url("images/background1.jpg") center 55% / cover no-repeat;
+}
+
+.memory-room::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255, 255, 255, .58);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.memory-header {
+  position: relative;
+  z-index: 5;
+  height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.back-link {
+  position: absolute;
+  left: 42px;
+  top: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--rose-dark);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.back-link svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gallery {
+  position: relative;
+  z-index: 3;
+  height: calc(100svh - 76px);
+  min-height: 520px;
+  padding-top: 84px;
+}
+
+.birthday-greeting {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 78px;
+  left: 0;
+  margin: 0;
+  color: #684046;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(54px, 8vw, 88px);
+  line-height: .78;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(255, 250, 244, .95), 0 3px 14px rgba(255, 250, 244, .9);
+  animation: birthday-float 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.birthday-greeting span {
+  display: block;
+}
+
+@keyframes birthday-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.hanging-line {
+  position: absolute;
+  z-index: 2;
+  top: 36px;
+  left: 50%;
+  width: min(82vw, 1060px);
+  height: 100px;
+  transform: translateX(-50%);
+}
+
+.hanging-line svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hanging-line path {
+  fill: none;
+  stroke: #7a6254;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 2px rgba(87, 68, 58, .16));
+}
+
+.line-end {
+  position: absolute;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #806658;
+}
+
+.line-end-left { left: -3px; }
+.line-end-right { right: -3px; }
+
+.carousel-viewport {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.carousel-track {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 100%;
+}
+
+.polaroid {
+  --offset: 0;
+  --scale: 1;
+  --opacity: 1;
+  --rotation: 0deg;
+  --sag: 18px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(260px, 29vw, 390px);
+  height: clamp(350px, 39vw, 455px);
+  padding: 14px 14px 52px;
+  background: var(--paper);
+  border: 1px solid rgba(94, 72, 62, .08);
+  box-shadow: 0 18px 35px rgba(76, 58, 49, .20);
+  transform-origin: 50% -8px;
+  transform: translateX(calc(-50% + var(--offset))) translateY(var(--sag)) scale(var(--scale)) rotate(var(--rotation));
+  opacity: var(--opacity);
+  transition: transform .72s cubic-bezier(.2,.75,.25,1), opacity .55s ease, filter .55s ease;
+  will-change: transform;
+}
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: -21px;
+  width: 12px;
+  height: 26px;
+  border: 1px solid #a56f48;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #c7a36f 0 42%, #e3c89c 43% 57%, #ba905d 58% 100%);
+  box-shadow: 0 3px 5px rgba(73, 52, 39, .24);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.polaroid.active { z-index: 4; --scale: 1; --opacity: 1; --offset: 0px; --sag: 8px; filter: none; }
+.polaroid.neighbor-left { z-index: 3; --scale: .78; --opacity: .78; --offset: clamp(-570px, -34vw, -330px); --rotation: -7deg; --sag: -2px; filter: sepia(.08) saturate(.82); }
+.polaroid.neighbor-right { z-index: 3; --scale: .78; --opacity: .78; --offset: clamp(330px, 34vw, 570px); --rotation: 7deg; --sag: -2px; filter: sepia(.08) saturate(.82); }
+.polaroid.far-left { z-index: 1; --scale: .58; --opacity: .35; --offset: clamp(-790px, -48vw, -520px); --rotation: -11deg; --sag: -12px; }
+.polaroid.far-right { z-index: 1; --scale: .58; --opacity: .35; --offset: clamp(520px, 48vw, 790px); --rotation: 11deg; --sag: -12px; }
+.polaroid.hidden-card { z-index: 0; --scale: .48; --opacity: 0; --offset: 0px; pointer-events: none; }
+
+.photo-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 0px);
+  overflow: hidden;
+  background: #ddd1c5;
+}
+
+.photo-wrap img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  filter: saturate(.88) contrast(.96);
+}
+
+@media (max-width: 760px) {
+  .memory-room::after { inset: 7px; }
+  .memory-header { height: 70px; }
+  .back-link { left: 20px; top: 24px; }
+  .gallery { height: calc(100svh - 70px); min-height: 480px; padding-top: 84px; }
+  .hanging-line { top: 48px; width: 88vw; }
+  .carousel-viewport { height: 440px; }
+
+  .polaroid {
+    width: min(82vw, 330px);
+    height: min(380px, 46vh);
+    min-height: 340px;
+    padding: 10px 10px 46px;
+  }
+
+  .polaroid::before { top: -17px; }
+  .polaroid.neighbor-left { --scale: .68; --opacity: .72; --offset: clamp(-300px, -74vw, -220px); --sag: -2px; }
+  .polaroid.neighbor-right { --scale: .68; --opacity: .72; --offset: clamp(220px, 74vw, 300px); --sag: -2px; }
+  .polaroid.far-left, .polaroid.far-right { --opacity: 0; }
+
+  .birthday-greeting {
+    bottom: 104px;
+    font-size: clamp(58px, 15vw, 68px);
+    line-height: 1.12;
+  }
+}
+
+@media (max-height: 650px) {
+  .memory-header { height: 60px; }
+  .gallery { height: calc(100svh - 60px); min-height: 440px; padding-top: 60px; }
+  .hanging-line { top: 27px; }
+  .carousel-viewport { height: 370px; }
+  .polaroid { height: 315px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-greeting { animation: none; }
+}

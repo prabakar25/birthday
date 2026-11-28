@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6ede7">
+  <title>A Birthday Cake for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="birthday-message.css">
+  <link rel="stylesheet" href="confetti.css">
+</head>
+<body>
+  <svg class="shape-definitions" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="heartCakeShape" clipPathUnits="objectBoundingBox">
+        <path d="M.5 .96 C.43 .87 .04 .62 .04 .34 C.04 .13 .21 .02 .36 .02 C.44 .02 .49 .06 .5 .12 C.51 .06 .56 .02 .64 .02 C.79 .02 .96 .13 .96 .34 C.96 .62 .57 .87 .5 .96 Z"></path>
+      </clipPath>
+      <clipPath id="heartCakeCutShape" clipPathUnits="objectBoundingBox">
+        <path d="M.5 .12 C.51 .06 .56 .02 .64 .02 C.79 .02 .96 .13 .96 .34 C.96 .37 .94 .4 .91 .43 L.52 .5 L.88 .66 C.78 .77 .63 .88 .5 .96 C.43 .87 .04 .62 .04 .34 C.04 .13 .21 .02 .36 .02 C.44 .02 .49 .06 .5 .12 Z"></path>
+      </clipPath>
+    </defs>
+  </svg>
+  <main class="final-note">
+    <section class="cake-card" aria-labelledby="cake-title">
+      <h1 id="cake-title">A birthday cake for you</h1>
+      <p class="cake-prompt" id="cakePrompt" aria-live="polite">Make a wish, then blow out the candle!</p>
+      <p class="music-prompt" id="musicPrompt" aria-live="polite" hidden>If music doesn't start automatically, tap anywhere to start it.</p>
+
+      <div class="cake-scene" id="cakeScene" tabindex="0" aria-describedby="cakePrompt">
+        <div class="candle">
+          <span class="flame" id="candleFlame" aria-hidden="true"></span>
+          <span class="candle-wick" aria-hidden="true"></span>
+        </div>
+        <div class="cake">
+          <div class="cake-body">
+            <span class="cake-decoration decoration-one"></span>
+            <span class="cake-decoration decoration-two"></span>
+            <span class="cake-decoration decoration-three"></span>
+            <span class="cake-decoration decoration-four"></span>
+          </div>
+          <div class="cake-gap" aria-hidden="true"></div>
+          <div class="cake-slice" aria-hidden="true">
+            <span class="slice-frosting"></span>
+            <span class="slice-cream"></span>
+            <span class="slice-sponge"></span>
+          </div>
+          <div class="cake-top">
+            <span class="cut-guide" aria-hidden="true"></span>
+            <span class="top-berry berry-one"></span>
+            <span class="top-berry berry-two"></span>
+            <span class="top-berry berry-three"></span>
+            <span class="top-berry berry-four"></span>
+            <span class="top-berry berry-five"></span>
+            <span class="top-berry berry-six"></span>
+            <span class="top-berry berry-seven"></span>
+            <span class="top-berry berry-eight"></span>
+            <span class="top-berry berry-nine"></span>
+            <span class="cream-rosette rosette-six"></span>
+            <span class="cream-rosette rosette-seven"></span>
+            <span class="cream-rosette rosette-one"></span>
+            <span class="cream-rosette rosette-two"></span>
+            <span class="cream-rosette rosette-three"></span>
+            <span class="cream-rosette rosette-four"></span>
+            <span class="cream-rosette rosette-five"></span>
+            <span class="chocolate-curl curl-one"></span>
+            <span class="chocolate-curl curl-two"></span>
+            <span class="chocolate-curl curl-three"></span>
+            <span class="chocolate-curl curl-four"></span>
+            <span class="top-leaf leaf-one"></span>
+            <span class="top-leaf leaf-two"></span>
+          </div>
+          <div class="chocolate-drips" aria-hidden="true">
+            <span class="frosting-drip drip-one"></span>
+            <span class="frosting-drip drip-two"></span>
+            <span class="frosting-drip drip-three"></span>
+            <span class="frosting-drip drip-four"></span>
+            <span class="frosting-drip drip-five"></span>
+            <span class="frosting-drip drip-six"></span>
+            <span class="frosting-drip drip-seven"></span>
+            <span class="frosting-drip drip-eight"></span>
+            <span class="frosting-drip drip-nine"></span>
+            <span class="frosting-drip drip-ten"></span>
+            <span class="frosting-drip drip-eleven"></span>
+            <span class="frosting-drip drip-twelve"></span>
+            <span class="frosting-drip drip-thirteen"></span>
+            <span class="frosting-drip drip-fourteen"></span>
+            <span class="frosting-drip drip-fifteen"></span>
+            <span class="frosting-drip drip-sixteen"></span>
+          </div>
+        </div>
+        <div class="cake-stand" aria-hidden="true">
+          <span class="stand-platform"></span>
+          <span class="stand-neck"></span>
+          <span class="stand-foot"></span>
+        </div>
+        <div class="plastic-knife" id="plasticKnife" aria-hidden="true">
+          <span class="knife-blade"></span>
+          <span class="knife-handle"></span>
+        </div>
+      </div>
+
+      <div class="cake-actions">
+        <button class="cake-button" id="blowButton" type="button">Blow out the candle</button>
+        <p class="cake-celebration" id="cakeCelebration" aria-live="polite" hidden>
+          <span class="celebration-sparkle" aria-hidden="true">✦</span>
+          <span class="celebration-kicker">Wishing you the sweetest day</span>
+          <strong>Happy Birthday, My Dear!</strong>
+          <span class="celebration-sparkle" aria-hidden="true">✦</span>
+        </p>
+      </div>
+    </section>
+  </main>
+  <script src="confetti.js"></script>
+  <script src="birthday-music.js"></script>
+  <script src="birthday-cake.js"></script>
+</body>
+</html>
